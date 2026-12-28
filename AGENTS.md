@@ -11,9 +11,9 @@
 - **목적**: 사용자가 편하게 입력한 문장을 수신 대상에 맞는 적절한 비즈니스 업무 언어로 자동 변환하는 웹 서비스
 - **핵심 가치**: "완벽한 서비스"보다 **"핵심 기능이 깔끔하게 작동하는 서비스"** 구현
 
-### 현재 프로젝트 상태 (STEP 2 백엔드 구현 완료)
+### 현재 프로젝트 상태 (STEP 3 프론트엔드 구현 완료)
 
-환경 준비(`STEP 1`)와 FastAPI 백엔드 구현 및 Upstage API 연동 검증(`STEP 2`)이 완료되었으며, 프론트엔드 구현(`STEP 3`) 전 단계입니다.
+환경 준비(`STEP 1`), FastAPI 백엔드 구현(`STEP 2`), Vanilla JS 프론트엔드 구현 및 Playwright 통합 검증(`STEP 3`)이 완료되었으며, 배포(`STEP 4`) 전 단계입니다.
 
 ```text
 biztalk_antigravity/
@@ -23,7 +23,8 @@ biztalk_antigravity/
 ├── 개요서_업무말투변환기.md          # 프로그램 개요서 (배경·목표·사용자 흐름)
 ├── plans/
 │   ├── step1-plan.md               # STEP 1 계획 및 검증 결과
-│   └── step2-plan.md               # STEP 2 계획 및 검증 결과
+│   ├── step2-plan.md               # STEP 2 계획 및 검증 결과
+│   └── step3-plan.md               # STEP 3 계획 및 검증 결과
 ├── .gitignore                      # Git 제외 목록 (.env, .agents/mcp_config.json, .venv/ 등)
 ├── .env                            # API 키 환경 변수 (열람·출력·커밋 금지)
 ├── backend/
@@ -38,8 +39,11 @@ biztalk_antigravity/
 │   │   └── tone_converter.py       # LangChain + ChatUpstage(model="solar-pro4")
 │   └── requirements.txt            # 최신 의존성 버전 명시
 ├── frontend/
+│   ├── index.html                  # 메인 화면 (수신 대상 선택, 입력, 결과, 복사)
 │   ├── css/
+│   │   └── style.css               # 미니멀 라이트 테마 및 반응형 스타일
 │   └── js/
+│       └── app.js                  # 토글, /api/convert 호출, 로딩, 클립보드 복사
 └── .agents/
     ├── mcp_config.json             # MCP 설정 (열람·수정·커밋 금지)
     └── skills/
