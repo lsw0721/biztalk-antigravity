@@ -13,7 +13,7 @@
 
 ### 현재 프로젝트 상태 (STEP 3 프론트엔드 구현 완료)
 
-환경 준비(`STEP 1`), FastAPI 백엔드 구현(`STEP 2`), Vanilla JS 프론트엔드 구현 및 Playwright 통합 검증(`STEP 3`)이 완료되었으며, 배포(`STEP 4`) 전 단계입니다.
+환경 준비(`STEP 1`), FastAPI 백엔드 구현(`STEP 2`), Vanilla JS 프론트엔드 구현 및 Playwright 통합 검증(`STEP 3`)이 완료되었으며, 배포(`STEP 4`)를 준비 중입니다 (Vercel 진입점 추가 완료, 배포 전).
 
 ```text
 biztalk_antigravity/
@@ -24,9 +24,12 @@ biztalk_antigravity/
 ├── plans/
 │   ├── step1-plan.md               # STEP 1 계획 및 검증 결과
 │   ├── step2-plan.md               # STEP 2 계획 및 검증 결과
-│   └── step3-plan.md               # STEP 3 계획 및 검증 결과
+│   ├── step3-plan.md               # STEP 3 계획 및 검증 결과
+│   └── step4-plan.md               # STEP 4 배포 계획
 ├── .gitignore                      # Git 제외 목록 (.env, .agents/mcp_config.json, .venv/ 등)
 ├── .env                            # API 키 환경 변수 (열람·출력·커밋 금지)
+├── app.py                          # Vercel 진입점 (backend/main.py의 app 노출)
+├── requirements.txt                # Vercel용 (backend/requirements.txt 참조)
 ├── backend/
 │   ├── main.py                     # FastAPI 앱, CORS, 정적 파일 라우팅, /health
 │   ├── models/
@@ -99,6 +102,8 @@ biztalk_antigravity/
 │   │   └── style.css
 │   └── js/
 │       └── app.js
+├── app.py                          # Vercel 진입점
+├── requirements.txt                # backend/requirements.txt 참조
 ├── .env                            # API 키 (git 제외)
 ├── .gitignore
 ├── AGENTS.md

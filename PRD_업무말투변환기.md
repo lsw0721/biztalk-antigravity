@@ -222,6 +222,8 @@ biztalk_antigravity/
 │   │   └── style.css
 │   └── js/
 │       └── app.js
+├── app.py                  # Vercel 진입점
+├── requirements.txt        # backend/requirements.txt 참조
 ├── .env                    # API 키 (git 제외)
 ├── .gitignore
 └── PRD_업무말투변환기.md
@@ -403,8 +405,8 @@ async function convertTone() {
 > 배포 전 셀프 체크: 프론트엔드 → 백엔드 → LLM의 흐름을 말로 설명할 수 있는가?
 
 1. GitHub에 전체 코드 푸시
-2. Vercel에서 `frontend/` 디렉토리 연결
-3. `app.js`의 `API_BASE`를 실제 백엔드 URL로 수정
+2. Vercel에서 저장소 루트를 Import (진입점 `app.py`, 프론트엔드는 FastAPI가 서빙)
+3. Vercel 환경 변수에 `UPSTAGE_API_KEY` 등록 (`API_BASE`는 동일 도메인이라 수정 불필요)
 4. 배포 후 실제 URL에서 동작 확인
 
 ---
@@ -497,13 +499,7 @@ uvicorn main:app --reload --port 8000
 
 ### Vercel 배포 설정
 
-```json
-{
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
-  ]
-}
-```
+`vercel.json`은 사용하지 않습니다. 루트의 `app.py`와 `requirements.txt`를 Vercel이 자동 인식합니다. 상세 내용은 `plans/step4-plan.md`를 참고하세요.
 
 ---
 
