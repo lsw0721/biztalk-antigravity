@@ -11,9 +11,9 @@
 - **목적**: 사용자가 편하게 입력한 문장을 수신 대상에 맞는 적절한 비즈니스 업무 언어로 자동 변환하는 웹 서비스
 - **핵심 가치**: "완벽한 서비스"보다 **"핵심 기능이 깔끔하게 작동하는 서비스"** 구현
 
-### 현재 프로젝트 상태 (STEP 1 환경 준비 완료)
+### 현재 프로젝트 상태 (STEP 2 백엔드 구현 완료)
 
-디렉토리 구조(`backend/`, `frontend/`, `.venv/`), `.gitignore` 보완, `backend/requirements.txt` 작성 및 가상환경 패키지 설치가 완료되었으며, 애플리케이션 소스 코드 구현(STEP 2) 전 단계입니다.
+환경 준비(`STEP 1`)와 FastAPI 백엔드 구현 및 Upstage API 연동 검증(`STEP 2`)이 완료되었으며, 프론트엔드 구현(`STEP 3`) 전 단계입니다.
 
 ```text
 biztalk_antigravity/
@@ -21,13 +21,21 @@ biztalk_antigravity/
 ├── AGENTS.md                       # 에이전트 작업 규칙 및 프로젝트 개요 (본 문서)
 ├── PRD_업무말투변환기.md             # 제품 요구사항 명세서 (완료 기준·API·구현 순서)
 ├── 개요서_업무말투변환기.md          # 프로그램 개요서 (배경·목표·사용자 흐름)
+├── plans/
+│   ├── step1-plan.md               # STEP 1 계획 및 검증 결과
+│   └── step2-plan.md               # STEP 2 계획 및 검증 결과
 ├── .gitignore                      # Git 제외 목록 (.env, .agents/mcp_config.json, .venv/ 등)
 ├── .env                            # API 키 환경 변수 (열람·출력·커밋 금지)
 ├── backend/
+│   ├── main.py                     # FastAPI 앱, CORS, 정적 파일 라우팅, /health
 │   ├── models/
+│   │   └── schemas.py              # Pydantic 요청/응답 스키마
 │   ├── prompts/
+│   │   └── templates.py            # 수신 대상 4종 시스템 프롬프트
 │   ├── routers/
+│   │   └── convert.py              # POST /api/convert 라우터
 │   ├── services/
+│   │   └── tone_converter.py       # LangChain + ChatUpstage(model="solar-pro4")
 │   └── requirements.txt            # 최신 의존성 버전 명시
 ├── frontend/
 │   ├── css/
@@ -39,7 +47,7 @@ biztalk_antigravity/
         └── frontend-design/        # UI 설계 지침
 ```
 
-> **문서 간 불일치 주의**: `개요서_업무말투변환기.md`에는 `Solar-Pro3`와 `Solar-Pro4` 표기가 혼용되어 있고, `PRD_업무말투변환기.md`에는 `Upstage Solar-Pro4`(예시 코드 `model="solar-Pro4"`)로 표기되어 있습니다. `context7`(Upstage 공식 문서) 기준 모델명은 소문자 `solar-pro4`로 표기되어 있으므로 백엔드 구현(STEP 2) 시 실제 API 호출로 최종 확인한 뒤 적용하세요.
+> **모델명 확정**: `개요서_업무말투변환기.md`에는 `Solar-Pro3`와 `Solar-Pro4` 표기가 혼용되어 있으나, 실제 Upstage API 호출 검증(`POST /api/convert` → `200 OK`)을 통해 `solar-pro4` 모델명으로 정상 동작함을 확인했습니다.
 
 ---
 
