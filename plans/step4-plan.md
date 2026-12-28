@@ -11,7 +11,7 @@
 `vercel.json` 없이 Vercel의 FastAPI 자동 인식(zero-config)을 사용합니다. 기존 코드는 수정하지 않습니다.
 
 1. **루트 `app.py` 추가**: `backend/`를 `sys.path`에 넣고 `main.app`을 노출 (Vercel은 `backend/main.py`를 자동 인식하지 않음)
-2. **루트 `requirements.txt` 추가**: `-r backend/requirements.txt`
+2. **루트 `requirements.txt` 추가**: `backend/requirements.txt`와 동일한 패키지 목록 (버전 변경 시 둘 다 수정)
 3. **화면 파일**: 지금처럼 FastAPI가 `/`, `/css`, `/js`를 서빙
 4. **CORS**: 동일 도메인 배포이므로 현행 유지
 
@@ -43,3 +43,5 @@
 - `pip install --dry-run -r requirements.txt` → 의존성 해석 확인
 - 미검증: 실제 LLM 호출(이번 단계에서 미실행), Vercel 빌드·런타임 동작 (첫 배포에서 확인)
 
+## 6. 배포 기록
+- 1차 배포 실패: `PYTHON_REQUIREMENTS_PARSE_ERROR`. Vercel이 루트 `requirements.txt`의 `-r backend/requirements.txt` 참조를 해석하지 못해, 패키지 목록을 직접 기재하도록 수정

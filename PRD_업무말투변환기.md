@@ -223,7 +223,7 @@ biztalk_antigravity/
 │   └── js/
 │       └── app.js
 ├── app.py                  # Vercel 진입점
-├── requirements.txt        # backend/requirements.txt 참조
+├── requirements.txt        # backend/requirements.txt와 동일하게 유지
 ├── .env                    # API 키 (git 제외)
 ├── .gitignore
 └── PRD_업무말투변환기.md

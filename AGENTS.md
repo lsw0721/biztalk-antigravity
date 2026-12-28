@@ -29,7 +29,7 @@ biztalk_antigravity/
 ├── .gitignore                      # Git 제외 목록 (.env, .agents/mcp_config.json, .venv/ 등)
 ├── .env                            # API 키 환경 변수 (열람·출력·커밋 금지)
 ├── app.py                          # Vercel 진입점 (backend/main.py의 app 노출)
-├── requirements.txt                # Vercel용 (backend/requirements.txt 참조)
+├── requirements.txt                # Vercel용 (backend/requirements.txt와 동일하게 유지)
 ├── backend/
 │   ├── main.py                     # FastAPI 앱, CORS, 정적 파일 라우팅, /health
 │   ├── models/
@@ -103,7 +103,7 @@ biztalk_antigravity/
 │   └── js/
 │       └── app.js
 ├── app.py                          # Vercel 진입점
-├── requirements.txt                # backend/requirements.txt 참조
+├── requirements.txt                # backend/requirements.txt와 동일하게 유지
 ├── .env                            # API 키 (git 제외)
 ├── .gitignore
 ├── AGENTS.md
