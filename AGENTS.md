@@ -11,17 +11,27 @@
 - **목적**: 사용자가 편하게 입력한 문장을 수신 대상에 맞는 적절한 비즈니스 업무 언어로 자동 변환하는 웹 서비스
 - **핵심 가치**: "완벽한 서비스"보다 **"핵심 기능이 깔끔하게 작동하는 서비스"** 구현
 
-### 현재 프로젝트 상태 (문서 기반 초기화 단계)
+### 현재 프로젝트 상태 (STEP 1 환경 준비 완료)
 
-현재 루트에는 기획·요구사항 문서와 에이전트 설정만 존재하며, 애플리케이션 코드(`backend/`, `frontend/`, `.venv/`)는 아직 구현 전입니다.
+디렉토리 구조(`backend/`, `frontend/`, `.venv/`), `.gitignore` 보완, `backend/requirements.txt` 작성 및 가상환경 패키지 설치가 완료되었으며, 애플리케이션 소스 코드 구현(STEP 2) 전 단계입니다.
 
 ```text
 biztalk_antigravity/
+├── .venv/                          # Python 3.12 가상환경 (git 제외)
 ├── AGENTS.md                       # 에이전트 작업 규칙 및 프로젝트 개요 (본 문서)
 ├── PRD_업무말투변환기.md             # 제품 요구사항 명세서 (완료 기준·API·구현 순서)
 ├── 개요서_업무말투변환기.md          # 프로그램 개요서 (배경·목표·사용자 흐름)
-├── .gitignore                      # Git 제외 목록 (.env, .agents/mcp_config.json)
+├── .gitignore                      # Git 제외 목록 (.env, .agents/mcp_config.json, .venv/ 등)
 ├── .env                            # API 키 환경 변수 (열람·출력·커밋 금지)
+├── backend/
+│   ├── models/
+│   ├── prompts/
+│   ├── routers/
+│   ├── services/
+│   └── requirements.txt            # 최신 의존성 버전 명시
+├── frontend/
+│   ├── css/
+│   └── js/
 └── .agents/
     ├── mcp_config.json             # MCP 설정 (열람·수정·커밋 금지)
     └── skills/
@@ -29,7 +39,7 @@ biztalk_antigravity/
         └── frontend-design/        # UI 설계 지침
 ```
 
-> **문서 간 불일치 주의**: `개요서_업무말투변환기.md`에는 `Solar-Pro3`와 `Solar-Pro4` 표기가 혼용되어 있고, `PRD_업무말투변환기.md`에는 `Upstage Solar-Pro4`(예시 코드 `model="solar-Pro4"`)로 표기되어 있습니다. 백엔드 구현 전 반드시 **Upstage 공식 문서와 최신 `langchain-upstage` 패키지 기준**으로 실제 사용 가능한 모델 ID를 먼저 확인한 뒤 사용자와 합의하고 적용하세요.
+> **문서 간 불일치 주의**: `개요서_업무말투변환기.md`에는 `Solar-Pro3`와 `Solar-Pro4` 표기가 혼용되어 있고, `PRD_업무말투변환기.md`에는 `Upstage Solar-Pro4`(예시 코드 `model="solar-Pro4"`)로 표기되어 있습니다. `context7`(Upstage 공식 문서) 기준 모델명은 소문자 `solar-pro4`로 표기되어 있으므로 백엔드 구현(STEP 2) 시 실제 API 호출로 최종 확인한 뒤 적용하세요.
 
 ---
 
@@ -195,14 +205,7 @@ biztalk_antigravity/
 - **절대 열람·출력·수정·커밋 금지**:
   - `.env`, `.env.*` (API 키 등 민감 정보 노출 금지)
   - `.agents/mcp_config.json` (외부 MCP 설정 보호)
-- **`.gitignore` 보완 권장**: 현재 `.env`, `.agents/mcp_config.json`만 등록되어 있으므로 구현 시 아래 항목을 추가할 것을 제안하세요.
-  ```text
-  .venv/
-  __pycache__/
-  *.pyc
-  .DS_Store
-  node_modules/
-  ```
+- **`.gitignore` 설정 완료**: `.env`, `.agents/mcp_config.json`, `.venv/`, `__pycache__/`, `*.pyc`, `.DS_Store`, `node_modules/`가 등록되어 있습니다.
 - **사전 확인 필수**: 패키지 설치(`pip install` 등), Git 커밋/푸시, 외부 배포/네트워크 요청, 파일/디렉토리 삭제 전에는 영향 범위를 설명하고 사용자 승인을 받습니다.
 - **작업 범위 격리**: 현재 프로젝트 루트(`./`) 내부에서만 작업합니다.
 - **파괴적 명령 금지**: `git push --force`, `git reset --hard`, `git clean -fd`, 대규모 삭제 명령 등은 절대 자동 실행하지 않습니다.
@@ -219,3 +222,7 @@ biztalk_antigravity/
 * 모든 변경사항이 발생하면 (예를 들어 기능이나 요구사항이 변경 되거나, 화면명세가 변경되거나, Source Code가 변경 되거나 라이브러리 버전이 변경되면) 관련된 markdown 문서들도 반드시 업데이트 합니다. 
 * 구현이 완료된 사항들은 `@PRD_업무말투변환기.md\2. 완료 체크리스트`에 모두 체크표시를 해서 완료 되었음을 반드시 표시하세요.
 * `@PRD_업무말투변환기.md\8. 단계별 구현 순서` 에서도 단계별로 구현이 완료되면 체크표시를 해서 완료 되었음을 반드시 표시하세요.
+
+## 9. Plan 수립현 결과를 plans/ 폴더에 md 형식으로 저장하세요.
+* 단계별 구현을 요청하면 먼저 단계별 plan markdown 문서를 @plans/ 폴더 아레에 작성하세요.
+* plan을 먼저 작성하고 반드시 확인을 받으세요.
