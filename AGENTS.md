@@ -11,9 +11,9 @@
 - **목적**: 사용자가 편하게 입력한 문장을 수신 대상에 맞는 적절한 비즈니스 업무 언어로 자동 변환하는 웹 서비스
 - **핵심 가치**: "완벽한 서비스"보다 **"핵심 기능이 깔끔하게 작동하는 서비스"** 구현
 
-### 현재 프로젝트 상태 (STEP 3 프론트엔드 구현 완료)
+### 현재 프로젝트 상태 (STEP 4 배포 완료)
 
-환경 준비(`STEP 1`), FastAPI 백엔드 구현(`STEP 2`), Vanilla JS 프론트엔드 구현 및 Playwright 통합 검증(`STEP 3`)이 완료되었으며, 배포(`STEP 4`)를 준비 중입니다 (Vercel 진입점 추가 완료, 배포 전).
+환경 준비(`STEP 1`), FastAPI 백엔드 구현(`STEP 2`), Vanilla JS 프론트엔드 구현 및 Playwright 통합 검증(`STEP 3`)이 완료되었으며, Vercel 배포(`STEP 4`)까지 완료되었습니다. 배포 URL: https://biztalk-antigravity-tau.vercel.app/
 
 ```text
 biztalk_antigravity/

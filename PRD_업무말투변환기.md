@@ -104,10 +104,10 @@ AI도 사람도 "끝"의 기준이 명확해야 헤매지 않습니다. 기준 �
 
 ### 배포
 
-- [ ] GitHub 레포지토리에 코드가 올라가 있다
-- [ ] Vercel 에 프론트엔드와 백엔드를 같이 배포한다
-- [ ] Vercel에서 프론트엔드가 정상 접속된다
-- [ ] 배포된 URL에서 실제 변환이 작동한다
+- [x] GitHub 레포지토리에 코드가 올라가 있다
+- [x] Vercel 에 프론트엔드와 백엔드를 같이 배포한다
+- [x] Vercel에서 프론트엔드가 정상 접속된다
+- [x] 배포된 URL에서 실제 변환이 작동한다
 
 ---
 
@@ -400,14 +400,16 @@ async function convertTone() {
 
 ---
 
-### [ ] STEP 4. 배포
+### [x] STEP 4. 배포
+
+- 배포 URL: https://biztalk-antigravity-tau.vercel.app/
 
 > 배포 전 셀프 체크: 프론트엔드 → 백엔드 → LLM의 흐름을 말로 설명할 수 있는가?
 
-1. GitHub에 전체 코드 푸시
-2. Vercel에서 저장소 루트를 Import (진입점 `app.py`, 프론트엔드는 FastAPI가 서빙)
-3. Vercel 환경 변수에 `UPSTAGE_API_KEY` 등록 (`API_BASE`는 동일 도메인이라 수정 불필요)
-4. 배포 후 실제 URL에서 동작 확인
+1. [x] GitHub에 전체 코드 푸시
+2. [x] Vercel에서 저장소 루트를 Import (진입점 `app.py`, 프론트엔드는 FastAPI가 서빙)
+3. [x] Vercel 환경 변수에 `UPSTAGE_API_KEY` 등록 (`API_BASE`는 동일 도메인이라 수정 불필요)
+4. [x] 배포 후 실제 URL에서 동작 확인
 
 ---
 

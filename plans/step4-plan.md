@@ -45,3 +45,7 @@
 
 ## 6. 배포 기록
 - 1차 배포 실패: `PYTHON_REQUIREMENTS_PARSE_ERROR`. Vercel이 루트 `requirements.txt`의 `-r backend/requirements.txt` 참조를 해석하지 못해, 패키지 목록을 직접 기재하도록 수정
+- 환경 변수 `UPSTAGE_API_KEY` 미등록으로 변환 시 500 발생 → 등록 후 재배포하여 해결
+- 배포 완료: https://biztalk-antigravity-tau.vercel.app/
+- 검증 (2026-12-28): `/`, `/css/style.css`, `/js/app.js`, `/health`, `/docs`, `/openapi.json` → `200`, 빈 입력 → `422`, 실제 변환(`boss`) → `200`
+- 배포별 주소(`*-leesw2.vercel.app`)는 Vercel 인증으로 보호되어 외부에서는 `401`. 공유에는 위 URL 사용
